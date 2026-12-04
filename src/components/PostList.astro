@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props { selected?: string }
+const { selected } = Astro.props;
+
+const categories = ['ai-ethics', 'travel', 'beach-volleyball', 'projects', 'notes'];
+const labels: Record<string, string> = {
+  'ai-ethics': 'AI ethics',
+  'travel': 'Travel',
+  'beach-volleyball': 'Beach volleyball',
+  'projects': 'Side projects',
+  'notes': 'Notes',
+};
+
+const all = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const posts = selected ? all.filter((p) => p.data.category === selected) : all;
+---
+<div class="filter-row">
+  <a href="/blog" class:list={[{ active: !selected }]}>All</a>
+  {categories.map((c) => (
+    <a href={`/blog/category/${c}`} class:list={[{ active: selected === c }]}>{labels[c]}</a>
+  ))}
+</div>
+
+<div class="post-grid">
+  {posts.map((post) => (
+    <a class="post-card" href={`/blog/${post.id}`}>
+      <span class="tag">{labels[post.data.category]}</span>
+      <h3>{post.data.title}</h3>
+      <p class="summary">{post.data.summary}</p>
+      <span class="date">{post.data.date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+    </a>
+  ))}
+</div>
+{posts.length === 0 && <p class="field-intro">Nothing here yet.</p>}

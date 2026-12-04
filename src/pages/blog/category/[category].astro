@@ -1,0 +1,14 @@
+---
+import FieldLayout from '../../../layouts/FieldLayout.astro';
+import PostList from '../../../components/PostList.astro';
+
+export function getStaticPaths() {
+  return ['ai-ethics', 'travel', 'beach-volleyball', 'projects', 'notes'].map((category) => ({
+    params: { category },
+  }));
+}
+const { category } = Astro.params;
+---
+<FieldLayout title="Field notes — blog">
+  <PostList selected={category} />
+</FieldLayout>

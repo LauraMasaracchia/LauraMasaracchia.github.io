@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content="Physicist turned computational neuroscience researcher, now working in AI ethics and regulation." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body class="theme-dossier">
+    <div class="dossier-shell">
+      <aside class="dossier-side">
+        <div class="name">Laura Masaracchia</div>
+        <div class="role">Computational Neuroscience &amp; ML → AI Ethics and Regulation</div>
+        <nav>
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
+          <a href="#skills">Skills</a>
+          <a href="#talks">Talks</a>
+          <a href="#publications">Publications</a>
+          <a href="#writing">Writing</a>
+        </nav>
+        <a class="to-blog" href="/blog">Field notes (blog) →</a>
+      </aside>
+      <main class="dossier-main">
+        <slot />
+      </main>
+    </div>
+  </body>
+</html>

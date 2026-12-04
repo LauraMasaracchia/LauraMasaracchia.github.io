@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body class="theme-field">
+    <header class="field-header">
+      <a class="brand" href="/blog">field notes</a>
+      <nav>
+        <a href="/">CV / about</a>
+        <a href="/blog">all posts</a>
+      </nav>
+    </header>
+    <main class="field-main">
+      <slot />
+    </main>
+  </body>
+</html>

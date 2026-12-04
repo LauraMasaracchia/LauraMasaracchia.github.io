@@ -1,0 +1,318 @@
+/* ============================================================
+   Base reset
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   DOSSIER theme — the CV / about section
+   A quiet, instrument-panel feel: paper, ink, brass.
+   ============================================================ */
+.theme-dossier {
+  --paper: #E7E4DB;
+  --ink: #171A1F;
+  --ink-soft: #4B5058;
+  --slate: #46647E;
+  --brass: #A9782E;
+  --rule: rgba(23, 26, 31, 0.16);
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+  min-height: 100vh;
+  line-height: 1.55;
+}
+
+.theme-dossier h1, .theme-dossier h2, .theme-dossier h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0 0 0.4em;
+}
+
+.theme-dossier .dossier-shell {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  max-width: 980px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+.theme-dossier .dossier-side {
+  border-right: 1px solid var(--rule);
+  padding: 3rem 1.75rem;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+}
+
+.theme-dossier .dossier-side .name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin-bottom: 0.15em;
+}
+
+.theme-dossier .dossier-side .role {
+  color: var(--slate);
+  font-size: 0.95rem;
+  margin-bottom: 2.2rem;
+}
+
+.theme-dossier .dossier-side nav { display: flex; flex-direction: column; gap: 0.75rem; }
+.theme-dossier .dossier-side nav a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  border-left: 2px solid transparent;
+  padding-left: 0.7rem;
+}
+.theme-dossier .dossier-side nav a:hover,
+.theme-dossier .dossier-side nav a.active {
+  color: var(--ink);
+  border-left-color: var(--brass);
+}
+
+.theme-dossier .dossier-side .to-blog {
+  margin-top: 2.5rem;
+  display: inline-block;
+  font-size: 0.85rem;
+  color: var(--slate);
+  text-decoration: none;
+  border-bottom: 1px solid var(--slate);
+}
+
+.theme-dossier .dossier-main {
+  padding: 3.5rem 3rem 6rem;
+  max-width: 680px;
+}
+
+.theme-dossier section { margin-bottom: 3.5rem; }
+
+.theme-dossier .lede {
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  max-width: 52ch;
+}
+
+.theme-dossier .section-label {
+  font-size: 0.8rem;
+  color: var(--brass);
+  letter-spacing: 0.02em;
+  margin-bottom: 1rem;
+}
+
+.theme-dossier .entry {
+  border-top: 1px solid var(--rule);
+  padding: 1.4rem 0;
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 1.2rem;
+}
+
+.theme-dossier .entry .when {
+  color: var(--slate);
+  font-size: 0.9rem;
+  padding-top: 0.2rem;
+}
+
+.theme-dossier .entry h3 { font-size: 1.1rem; }
+.theme-dossier .entry .org { color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 0.5rem; }
+.theme-dossier .entry p { margin: 0.4em 0; color: var(--ink-soft); }
+
+.theme-dossier .skill-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1.4rem;
+}
+.theme-dossier .skill-groups h4 { margin: 0 0 0.5rem; font-size: 0.95rem; color: var(--slate); font-weight: 600; }
+.theme-dossier .skill-groups ul { margin: 0; padding: 0; list-style: none; }
+.theme-dossier .skill-groups li { padding: 0.2rem 0; color: var(--ink-soft); font-size: 0.95rem; }
+
+.theme-dossier .contact-row {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.theme-dossier .contact-row a { color: var(--slate); text-decoration: none; border-bottom: 1px solid transparent; }
+.theme-dossier .contact-row a:hover { border-bottom-color: var(--slate); }
+
+.theme-dossier .sub-heading {
+  margin-top: 1.6rem;
+  font-size: 0.95rem;
+  color: var(--slate);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 600;
+}
+
+.theme-dossier .plain-list,
+.theme-dossier .pub-list {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+}
+.theme-dossier .plain-list li,
+.theme-dossier .pub-list li {
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.theme-dossier .plain-list li:first-child,
+.theme-dossier .pub-list li:first-child {
+  border-top: none;
+}
+.theme-dossier .pub-list a { color: var(--slate); }
+
+@media (max-width: 760px) {
+  .theme-dossier .dossier-shell { grid-template-columns: 1fr; }
+  .theme-dossier .dossier-side { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--rule); }
+  .theme-dossier .dossier-main { padding: 2.5rem 1.5rem 4rem; }
+  .theme-dossier .skill-groups { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   FIELD NOTES theme — the blog
+   Looser, warmer, a working notebook rather than a dossier.
+   ============================================================ */
+.theme-field {
+  --sand: #EEF3F1;
+  --ink: #142522;
+  --ink-soft: #3D544F;
+  --coral: #DE5B33;
+  --teal: #0E5C57;
+  --card: #FFFFFF;
+  --rule: rgba(20, 37, 34, 0.12);
+
+  background: var(--sand);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, sans-serif;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+.theme-field h1, .theme-field h2, .theme-field h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0 0 0.4em;
+}
+
+.theme-field .field-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 1.5rem;
+}
+
+.theme-field .field-header .brand {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.theme-field .field-header nav a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  margin-left: 1.3rem;
+}
+.theme-field .field-header nav a:hover { color: var(--coral); }
+
+.theme-field .field-main { max-width: 900px; margin: 0 auto; padding: 0.5rem 1.5rem 5rem; }
+
+.theme-field .field-intro { max-width: 60ch; color: var(--ink-soft); margin-bottom: 2.5rem; }
+
+.theme-field .filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+.theme-field .filter-row a {
+  text-decoration: none;
+  font-size: 0.82rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  color: var(--ink-soft);
+}
+.theme-field .filter-row a.active,
+.theme-field .filter-row a:hover {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+
+.theme-field .post-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.4rem;
+}
+
+.theme-field .post-card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 1.4rem;
+  text-decoration: none;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.theme-field .post-card .tag {
+  font-size: 0.72rem;
+  color: var(--coral);
+  font-weight: 600;
+}
+.theme-field .post-card h3 { font-size: 1.2rem; }
+.theme-field .post-card .summary { color: var(--ink-soft); font-size: 0.92rem; }
+.theme-field .post-card .date { color: var(--ink-soft); font-size: 0.8rem; margin-top: auto; }
+
+.theme-field .post-body {
+  max-width: 68ch;
+}
+.theme-field .post-body .meta { color: var(--ink-soft); font-size: 0.88rem; margin-bottom: 2rem; }
+.theme-field .post-body h1 { font-size: 2rem; }
+.theme-field .post-body p { margin: 1.1em 0; }
+.theme-field .post-body a { color: var(--teal); }
+
+.theme-field .back-link {
+  display: inline-block;
+  margin-bottom: 2rem;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+.theme-field .back-link:hover { color: var(--coral); }
+
+@media (max-width: 600px) {
+  .theme-field .field-header { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+  .theme-field .field-header nav a { margin-left: 0; margin-right: 1rem; }
+}

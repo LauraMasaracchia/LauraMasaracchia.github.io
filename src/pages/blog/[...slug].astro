@@ -1,0 +1,31 @@
+---
+import FieldLayout from '../../layouts/FieldLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const labels: Record<string, string> = {
+  'ai-ethics': 'AI ethics',
+  'travel': 'Travel',
+  'beach-volleyball': 'Beach volleyball',
+  'projects': 'Side projects',
+  'notes': 'Notes',
+};
+---
+<FieldLayout title={`${post.data.title} — field notes`}>
+  <a class="back-link" href="/blog">← All posts</a>
+  <article class="post-body">
+    <p class="meta">{labels[post.data.category]} · {post.data.date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+    <h1>{post.data.title}</h1>
+    <Content />
+  </article>
+</FieldLayout>
