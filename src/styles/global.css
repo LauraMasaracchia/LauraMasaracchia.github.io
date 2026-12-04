@@ -24,12 +24,12 @@ a { color: inherit; }
    A quiet, instrument-panel feel: paper, ink, brass.
    ============================================================ */
 .theme-dossier {
-  --paper: #EEF3E8;
-  --ink: #1E2A22;
-  --ink-soft: #4A5A4E;
-  --slate: #2E6B4A;
-  --brass: #C2410C;
-  --rule: rgba(30, 42, 34, 0.16);
+  --paper: #F3EEE3;
+  --ink: #172A33;
+  --ink-soft: #455A64;
+  --slate: #0F6E7C;
+  --brass: #B3460F;
+  --rule: rgba(23, 42, 51, 0.16);
 
   background: var(--paper);
   color: var(--ink);
