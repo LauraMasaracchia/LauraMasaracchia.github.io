@@ -1,6 +1,6 @@
 ---
 title: "Finally, my own website"
-date: 2026-12-5
+date: 2026-12-05
 category: projects
 summary: "Why I built this site"
 ---
